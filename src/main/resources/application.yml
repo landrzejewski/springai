@@ -13,3 +13,6 @@ spring:
 #        model: gpt-4.1
 #        max-tokens: 4096
 #        temperature: 0.1
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG

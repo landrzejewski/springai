@@ -1,6 +1,7 @@
 package pl.training.springai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import pl.training.springai.advisor.TimestampAdvisor;
 import pl.training.springai.model.Book;
 import pl.training.springai.model.PromptRequest;
 import reactor.core.publisher.Flux;
@@ -190,5 +192,18 @@ public class ChatController {
                 .stream()
                 .content();
     }
+
+    @PostMapping("chat-with-advisors")
+    public Flux<String> chatWithAdvisors(@RequestBody String text) {
+        return chatClient.prompt(text)
+                .advisors(
+                        SimpleLoggerAdvisor.builder().build(),
+                        new TimestampAdvisor()
+                )
+                .stream()
+                .content();
+    }
+
+
 
 }

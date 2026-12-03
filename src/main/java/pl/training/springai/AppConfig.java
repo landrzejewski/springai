@@ -10,7 +10,10 @@ public class AppConfig {
 
     @Bean
     public ChatClient openAiChatClient(OpenAiChatModel chatModel) {
-        return ChatClient.create(chatModel);
+        //return ChatClient.create(chatModel);
+        return ChatClient.builder(chatModel)
+                //.defaultAdvisors()
+                .build();
     }
 
 }

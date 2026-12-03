@@ -56,21 +56,21 @@ Give me information about the best fantasy books (title and author)
 POST http://localhost:8080/zero-shot
 Accept: application/stream+json
 
-The item arrived on schedule, but it was broken and didn\u2019t function properly. What is the sentiment of this sentence?
+The item arrived on schedule, but it was broken and didn't function properly. What is the sentiment of this sentence?
 
 ###
 
 POST http://localhost:8080/few-shot
 Accept: application/stream+json
 
-The item arrived on schedule, but it was broken and didn\u2019t function properly. What is the sentiment of this sentence?
+The item arrived on schedule, but it was broken and didn't function properly. What is the sentiment of this sentence?
 
 ###
 
 POST http://localhost:8080/multi-step
 Accept: application/stream+json
 
-At a summer art camp, each of the 15 young artists receives 3 paintbrushes to use for their projects. The brushes are neatly organized by the instructors before the first day of camp. The instructors want to make sure they\u2019ve prepared enough paintbrushes for everyone. How many paintbrushes are there in total for all the students?
+At a summer art camp, each of the 15 young artists receives 3 paintbrushes to use for their projects. The brushes are neatly organized by the instructors before the first day of camp. The instructors want to make sure they've prepared enough paintbrushes for everyone. How many paintbrushes are there in total for all the students?
 
 ###
 
@@ -82,3 +82,9 @@ Content-Type: application/json
   "userPromptText": "Plan a 7-day family holiday in Turkey. Recommend 2-3 regions and, for each, 2 family-friendly hotels with a short justification.",
   "context": "Family of 4: two adults and two children aged 6 and 10. Travelling from Warsaw, 12-19 July 2026. Accommodation budget: about 12,000 PLN for the whole stay. Preferences: all-inclusive, sandy beach with a shallow entry to the sea, pool and kids' club, airport transfer under 1 hour. We would like 1-2 day trips to cultural or historical sites. Avoid party resorts and nightlife areas."
 }
+
+###
+
+POST http://localhost:8080/chat-with-advisors
+
+Say hello in one short sentence.
