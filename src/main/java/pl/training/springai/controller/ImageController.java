@@ -25,11 +25,11 @@ public class ImageController {
     private final ImageModel imageModel;
     private final ChatClient chatClient;
 
-    public ImageController(ImageModel imageModel, OpenAiChatModel chatModel, ObservationRegistry observationRegistry) {
+    public ImageController(ImageModel imageModel, OpenAiChatModel chatModel) {
         this.imageModel = imageModel;
         // no memory - describing an image is a one-off request, and the primary ChatClient's
         // memory advisor would require a conversation id
-        this.chatClient = ChatClient.builder(chatModel, observationRegistry, null, null).build();
+        this.chatClient = ChatClient.builder(chatModel).build();
     }
 
     /**
@@ -43,7 +43,7 @@ public class ImageController {
     @PostMapping("image-generation")
     public ResponseEntity<byte[]> imageGeneration(@RequestBody PromptRequest promptRequest) {
         var options = ImageOptionsBuilder.builder()
-                .model("gpt-image-2.5-flare")
+                .model("qwen-image-hq")
                 .width(1024)
                 .height(1024)
                 //.responseFormat("url")
@@ -73,7 +73,6 @@ public class ImageController {
                         .text(promptRequest.userPromptText())
                         .media(MediaType.IMAGE_JPEG, image)
                 )
-                // the default model (qwen3-30b-a3b) is text-only - image input needs a multimodal one
                 .options(ChatOptions.builder().model("gemma-4-31b"))
                 .call()
                 .content();

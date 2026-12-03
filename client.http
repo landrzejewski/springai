@@ -183,3 +183,4 @@ Content-Type: application/json
 
 {
   "userPromptText": "Can you explain what you see in the following image"
+}

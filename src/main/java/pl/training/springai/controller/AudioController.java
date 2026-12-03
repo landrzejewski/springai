@@ -1,5 +1,6 @@
 package pl.training.springai.controller;
 
+import org.springframework.ai.audio.transcription.AudioTranscriptionOptions;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.audio.transcription.TranscriptionModel;
 import org.springframework.ai.audio.tts.TextToSpeechModel;
@@ -38,8 +39,10 @@ public class AudioController {
         // var voice = OpenAiAudioApi.SpeechRequest.Voice.ALLOY;
         // var format = OpenAiAudioApi.SpeechRequest.AudioResponseFormat.MP3;
         var options = TextToSpeechOptions.builder()
-                .model("tts-1-hd")
-                .voice("alloy")
+//                .model("tts-1-hd")
+//                .voice("alloy")
+                .model("tts-qwen3")
+                .voice("l-understated-1")
                 .format("mp3")
                 .speed(1.0)
                 .build();
@@ -48,7 +51,7 @@ public class AudioController {
                 .getResult()
                 .getOutput();
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_TYPE, "audio/mpeg")
+                .header(HttpHeaders.CONTENT_TYPE, "audio/mp3")
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"audio.mp3\"")
                 .body(bytes);
     }
