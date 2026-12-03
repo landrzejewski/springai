@@ -43,7 +43,7 @@ public class ImageController {
     @PostMapping("image-generation")
     public ResponseEntity<byte[]> imageGeneration(@RequestBody PromptRequest promptRequest) {
         var options = ImageOptionsBuilder.builder()
-                .model("qwen-image-hq")
+                //.model("qwen-image-hq")
                 .width(1024)
                 .height(1024)
                 //.responseFormat("url")
@@ -73,7 +73,7 @@ public class ImageController {
                         .text(promptRequest.userPromptText())
                         .media(MediaType.IMAGE_JPEG, image)
                 )
-                .options(ChatOptions.builder().model("gemma-4-31b"))
+               // .options(ChatOptions.builder().model("gemma-4-31b"))
                 .call()
                 .content();
     }
