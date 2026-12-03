@@ -88,3 +88,23 @@ Content-Type: application/json
 POST http://localhost:8080/chat-with-advisors
 
 Say hello in one short sentence.
+
+POST http://localhost:8080/chat-with-conversation
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "My name is Luc"
+}
+
+###
+
+POST http://localhost:8080/chat-with-conversation
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "What is my name?"
+}
+
+###
