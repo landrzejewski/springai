@@ -2,7 +2,6 @@ package pl.training.springai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
-import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
@@ -10,6 +9,8 @@ import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.chat.prompt.SystemPromptTemplate;
 import org.springframework.ai.converter.MapOutputConverter;
+import org.springframework.ai.session.SessionService;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.Resource;
@@ -29,11 +30,11 @@ import java.util.stream.Collectors;
 public class ChatController {
 
     private final ChatClient chatClient;
-    private final ChatMemory chatMemory;
+    private final SessionService sessionService;
 
-    public ChatController(ChatClient chatClient, ChatMemory chatMemory) {
+    public ChatController(ChatClient chatClient, SessionService sessionService) {
         this.chatClient = chatClient;
-        this.chatMemory = chatMemory;
+        this.sessionService = sessionService;
     }
 
     @PostMapping("chat")
@@ -252,16 +253,14 @@ public class ChatController {
             @PathVariable String id) {
         return chatClient.prompt()
                 .user(promptRequest.userPromptText())
-                .advisors(advisorSpec -> advisorSpec
-                        .param(ChatMemory.CONVERSATION_ID, id)
-                )
+                .advisors(SessionAdvisors.session(id))
                 .stream()
                 .content();
     }
 
     @DeleteMapping("chat-with-conversation/{id}")
     public void deleteChatConversation(@PathVariable String id) {
-        chatMemory.clear(id);
+        sessionService.delete(id);
     }
 
 }
