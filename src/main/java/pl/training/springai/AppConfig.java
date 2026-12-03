@@ -18,6 +18,7 @@ public class AppConfig {
     public ChatClient openAiChatClient(OpenAiChatModel chatModel, SessionService sessionService) {
         //return ChatClient.create(chatModel);
         return ChatClient.builder(chatModel)
+                //.defaultTools()
                 .defaultAdvisors(advisorSpec -> advisorSpec
                         .advisors(SessionAdvisors.builder(sessionService)
                                 .memory(memory -> memory.eventFilter(EventFilter.lastN(10)))

@@ -132,3 +132,23 @@ Content-Type: application/json
 ###
 
 DELETE http://localhost:8080/chat-with-conversation/1
+
+###
+
+POST http://localhost:8080/chat-with-tools
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "What time is it mow?"
+}
+
+###
+
+POST http://localhost:8080/chat-with-tools
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "Calculate 2 to the power od 2. Use available tools"
+}

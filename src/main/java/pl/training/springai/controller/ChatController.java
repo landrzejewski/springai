@@ -11,6 +11,7 @@ import org.springframework.ai.chat.prompt.SystemPromptTemplate;
 import org.springframework.ai.converter.MapOutputConverter;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.tool.function.FunctionToolCallback;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.Resource;
@@ -18,6 +19,9 @@ import org.springframework.web.bind.annotation.*;
 import pl.training.springai.advisor.TimestampAdvisor;
 import pl.training.springai.model.Book;
 import pl.training.springai.model.PromptRequest;
+import pl.training.springai.tools.DateTime;
+import pl.training.springai.tools.DoubleValue;
+import pl.training.springai.tools.Power;
 import reactor.core.publisher.Flux;
 
 import java.util.ArrayList;
@@ -261,6 +265,21 @@ public class ChatController {
     @DeleteMapping("chat-with-conversation/{id}")
     public void deleteChatConversation(@PathVariable String id) {
         sessionService.delete(id);
+    }
+
+    @PostMapping("chat-with-tools")
+    public Flux<String> chatWithTools(@RequestBody PromptRequest promptRequest) {
+        var callbacks = FunctionToolCallback.builder("power", new Power())
+                .description("Calculates the square of a number (value * value)")
+                .inputType(DoubleValue.class)
+                .build();
+
+        return chatClient.prompt(promptRequest.userPromptText())
+               // .advisors(SimpleLoggerAdvisor.builder().build())
+                .tools(new DateTime(), callbacks)
+                .toolContext(Map.of("userId", "123"))
+                .stream()
+                .content();
     }
 
 }
