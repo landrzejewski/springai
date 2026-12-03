@@ -2,6 +2,7 @@ package pl.training.springai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
@@ -12,10 +13,7 @@ import org.springframework.ai.converter.MapOutputConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.Resource;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import pl.training.springai.advisor.TimestampAdvisor;
 import pl.training.springai.model.Book;
 import pl.training.springai.model.PromptRequest;
@@ -31,9 +29,11 @@ import java.util.stream.Collectors;
 public class ChatController {
 
     private final ChatClient chatClient;
+    private final ChatMemory chatMemory;
 
-    public ChatController(ChatClient chatClient) {
+    public ChatController(ChatClient chatClient, ChatMemory chatMemory) {
         this.chatClient = chatClient;
+        this.chatMemory = chatMemory;
     }
 
     @PostMapping("chat")
@@ -246,6 +246,22 @@ public class ChatController {
                 .content();
     }
 
+    @PostMapping("chat-with-conversation/{id}")
+    public Flux<String> chatWithConversationId(
+            @RequestBody PromptRequest promptRequest,
+            @PathVariable String id) {
+        return chatClient.prompt()
+                .user(promptRequest.userPromptText())
+                .advisors(advisorSpec -> advisorSpec
+                        .param(ChatMemory.CONVERSATION_ID, id)
+                )
+                .stream()
+                .content();
+    }
 
+    @DeleteMapping("chat-with-conversation/{id}")
+    public void deleteChatConversation(@PathVariable String id) {
+        chatMemory.clear(id);
+    }
 
 }

@@ -8,6 +8,15 @@ spring:
         max-tokens: 4096
         temperature: 0.1
         reasoning-effort: none
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+  datasource:
+    url: jdbc:postgresql://localhost:5432/training
+    username: admin
+    password: admin
 #      api-key:
 #      chat:
 #        model: gpt-4.1
