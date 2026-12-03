@@ -1,0 +1,10 @@
+POST http://localhost:8080/chat
+
+Czym jest SpringAI?
+
+###
+
+POST http://localhost:8080/chat-with-straming
+Accept: application/stream+json
+
+Czym jest SpringAI?
