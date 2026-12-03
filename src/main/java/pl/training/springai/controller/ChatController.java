@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import pl.training.springai.model.Book;
+import pl.training.springai.model.PromptRequest;
 import reactor.core.publisher.Flux;
 
 import java.util.List;
