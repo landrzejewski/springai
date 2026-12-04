@@ -24,13 +24,16 @@ spring:
         initialize-schema: true
     mcp:
       client:
-        stdio:
-          servers-configuration: classpath:mcp-servers.json
-#        streamable-http:
-#          connections:
-#            mcp-search:
-#              url: https://mcp-search.klasawchmurze.pl
+#        stdio:
+#          servers-configuration: classpath:mcp-servers.json
+        streamable-http:
+          connections:
+#            mcp-server:
+#              url: http://localhost:8090
 #              endpoint: /mcp
+            mcp-search:
+              url: https://mcp-search.klasawchmurze.pl
+              endpoint: /mcp
   datasource:
     url: jdbc:postgresql://localhost:5432/training
     username: admin
