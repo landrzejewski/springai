@@ -506,3 +506,13 @@ Content-Type: application/json
 {
   "userPromptText": "Jaki jest aktualny kurs eur/pln w nbp? Sprawdź w sieci"
 }
+
+###
+
+POST http://localhost:8080/mcp-client
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "How many days are left until 2026-12-24?"
+}
