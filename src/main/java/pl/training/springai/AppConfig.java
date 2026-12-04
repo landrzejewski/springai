@@ -55,8 +55,10 @@ public class AppConfig {
 
     @Bean
     public SimpleVectorStore simpleVectorStore(OpenAiEmbeddingModel embeddingModel) {
-        var store = SimpleVectorStore.builder(embeddingModel);
-
+        var store = SimpleVectorStore.builder(embeddingModel).build();
+        var documents = createDocumentsWithMetadata();
+        store.add(documents);
+        return store;
     }
 
     private List<Document> createDocumentsWithMetadata() {

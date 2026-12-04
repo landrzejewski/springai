@@ -248,3 +248,13 @@ X-Reader-Name: Anna Nowak
 {
   "userPromptText": "Zarezerwuj Solaris na nazwisko Kowalski"
 }
+
+###
+
+POST http://localhost:8080/basic-rag-query
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "What books about microservices do you recommend? Return title and author."
+}
