@@ -12,6 +12,7 @@ import java.util.HashMap;
 
 /**
  * Ćwiczenie 3: asystent biblioteki z narzędziami i pamięcią rozmowy.
+ * Ćwiczenie 6: dodatkowo wyszukiwanie semantyczne jako narzędzie (agentic RAG).
  */
 @RestController
 @RequestMapping("library")
@@ -19,13 +20,15 @@ public class LibraryController {
 
     private final ChatClient chatClient;
     private final LibraryTools libraryTools;
+    private final SemanticSearchTools semanticSearchTools;
 
     @Value("classpath:/prompts/librarian.st")
     private Resource librarianPrompt;
 
-    public LibraryController(ChatClient chatClient, LibraryTools libraryTools) {
+    public LibraryController(ChatClient chatClient, LibraryTools libraryTools, SemanticSearchTools semanticSearchTools) {
         this.chatClient = chatClient;
         this.libraryTools = libraryTools;
+        this.semanticSearchTools = semanticSearchTools;
     }
 
     @PostMapping("{sessionId}")
@@ -39,7 +42,7 @@ public class LibraryController {
         return chatClient.prompt()
                 .system(librarianPrompt)
                 .user(promptRequest.userPromptText())
-                .tools(libraryTools)
+                .tools(libraryTools, semanticSearchTools)
                 .toolContext(toolContext)
                 .advisors(SessionAdvisors.session(sessionId))
                 .stream()

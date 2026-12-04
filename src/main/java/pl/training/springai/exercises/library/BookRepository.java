@@ -35,6 +35,20 @@ public class BookRepository {
         add(new Book("Jacek Dukaj", "Lód", "Alternatywna historia w zamarzniętej Europie", 2007), 1);
         add(new Book("Szczepan Twardoch", "Król", "Gangsterska Warszawa lat 30.", 2016), 2);
         add(new Book("Wit Szostak", "Cudze słowa", "Powieść o bracie i języku", 2023), 1);
+        // Ćwiczenie 6: książki techniczne z books-catalog.json - oba źródła opisują te same tytuły
+        add(new Book("Robert C. Martin", "Clean Code", "Podręcznik pisania czytelnego kodu", 2008), 2);
+        add(new Book("Gang of Four", "Design Patterns: Elements of Reusable Object-Oriented Software", "23 klasyczne wzorce projektowe", 1994), 1);
+        add(new Book("David Thomas, Andrew Hunt", "The Pragmatic Programmer", "Praktyczne porady dla programistów", 2019), 3);
+        add(new Book("Joshua Bloch", "Effective Java", "Dobre praktyki programowania w Javie", 2018), 0);
+        add(new Book("Eric Evans", "Domain-Driven Design", "Modelowanie złożonych domen biznesowych", 2003), 1);
+        add(new Book("Sam Newman", "Building Microservices", "Projektowanie systemów mikroserwisowych", 2021), 2);
+        add(new Book("Gene Kim", "The Phoenix Project", "Powieść o IT i DevOps", 2013), 1);
+        add(new Book("Nicole Forsgren, Jez Humble, Gene Kim", "Accelerate", "Badania nad efektywnością zespołów IT", 2018), 2);
+        add(new Book("Chris Richardson", "Microservices Patterns", "Wzorce architektury mikroserwisów", 2018), 0);
+        add(new Book("Sam Newman", "Monolith to Microservices", "Migracja monolitu do mikroserwisów", 2019), 1);
+        add(new Book("Martin Kleppmann", "Designing Data-Intensive Applications", "Systemy rozproszone i bazy danych", 2017), 2);
+        add(new Book("Michael T. Nygard", "Release It!", "Stabilność oprogramowania produkcyjnego", 2018), 1);
+        add(new Book("Martin Fowler", "Refactoring", "Katalog refaktoryzacji", 2018), 3);
     }
 
     private void add(Book book, int copies) {

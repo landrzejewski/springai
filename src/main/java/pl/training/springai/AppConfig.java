@@ -10,6 +10,7 @@ import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.session.advisor.SessionMemoryAdvisor;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -62,8 +63,19 @@ public class AppConfig {
         return store;
     }
 
+    public static final String BOOK_TYPE_FILTER = "type == 'book'";
+
+    /*
+     Ćwiczenie 6: ponowne wywołanie /init-pgvector nie dubluje książek. Usuwamy wcześniej zapisane wiersze
+     po tytułach (obejmuje to też wiersze zapisane przed dodaniem metadanej "type"), a potem dodajemy katalog od nowa.
+     */
     public void initPgVector(PgVectorStore pgVectorStore) {
         var documents = createDocumentsWithMetadata();
+        var titles = documents.stream()
+                .map(document -> document.getMetadata().get("title"))
+                .toList();
+        var filter = new FilterExpressionBuilder();
+        pgVectorStore.delete(filter.in("title", titles).build());
         pgVectorStore.add(documents);
     }
 
@@ -74,6 +86,8 @@ public class AppConfig {
                 .map(doc -> {
                     String content = doc.getText();
                     var metadata = new HashMap<String, Object>();
+                    // Ćwiczenie 6: wyróżnik książek - w tej samej tabeli vector_store leży też baza wiedzy sklepu
+                    metadata.put("type", "book");
                     for (String line : content.split("\n")) {
                         if (line.startsWith("title: ")) {
                             metadata.put("title", line.substring(7));

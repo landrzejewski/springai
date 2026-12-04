@@ -326,3 +326,173 @@ POST http://localhost:8080/dump?fileName=target/etl-dump.txt
 ###
 
 POST http://localhost:8080/ingest?chunkSize=100
+
+### ===================== Ćwiczenie 4: baza wiedzy sklepu (ETL)
+
+POST http://localhost:8080/kb/ingest?chunkSize=300
+
+###
+
+POST http://localhost:8080/kb/ingest?chunkSize=300&faqSplitter=true
+
+###
+
+GET http://localhost:8080/kb/preview?chunkSize=50
+
+###
+
+GET http://localhost:8080/kb/preview?chunkSize=1000
+
+###
+
+GET http://localhost:8080/kb/preview?chunkSize=300&faqSplitter=true
+
+###
+
+DELETE http://localhost:8080/kb
+
+### ===================== Ćwiczenie 5: asystent obsługi klienta (RAG)
+
+POST http://localhost:8080/support/k1
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile mam dni na zwrot towaru kupionego przez internet?"
+}
+
+###
+
+POST http://localhost:8080/support/k1
+Content-Type: application/json
+
+{
+  "userPromptText": "A kto płaci za odesłanie?"
+}
+
+###
+
+POST http://localhost:8080/support/k2?compressQuery=false
+Content-Type: application/json
+
+{
+  "userPromptText": "A kto płaci za odesłanie?"
+}
+
+###
+
+POST http://localhost:8080/support/k3
+Content-Type: application/json
+
+{
+  "userPromptText": "Jaki jest przepis na pizzę?"
+}
+
+###
+
+POST http://localhost:8080/support/k3?allowEmptyContext=true
+Content-Type: application/json
+
+{
+  "userPromptText": "Jaki jest przepis na pizzę?"
+}
+
+###
+
+POST http://localhost:8080/support/k4?docType=SHIPPING
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile mam dni na zwrot towaru?"
+}
+
+###
+
+POST http://localhost:8080/support/k5?topK=10&threshold=0.0
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile kosztuje kurier ekspresowy?"
+}
+
+###
+
+POST http://localhost:8080/support/k6/structured
+Content-Type: application/json
+
+{
+  "userPromptText": "Laptop przestał działać po miesiącu, chcę złożyć reklamację"
+}
+
+###
+
+POST http://localhost:8080/support/k7/qa
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile mam dni na zwrot towaru?"
+}
+
+### ===================== Ćwiczenie 6: agentic RAG w bibliotece
+
+POST http://localhost:8080/init-pgvector
+
+###
+
+POST http://localhost:8080/library/s10
+Content-Type: application/json
+
+{
+  "userPromptText": "Poleć mi coś o mikroserwisach wydane po 2015 roku"
+}
+
+###
+
+POST http://localhost:8080/library/s11
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile egzemplarzy Solaris zostało?"
+}
+
+###
+
+POST http://localhost:8080/library/s12
+Content-Type: application/json
+
+{
+  "userPromptText": "Szukam czegoś podobnego do Clean Code. Jeśli jest dostępne, zarezerwuj dla Anny"
+}
+
+###
+
+POST http://localhost:8080/library-rag/s13
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile egzemplarzy Solaris zostało?"
+}
+
+###
+
+POST http://localhost:8080/library-rag/s14
+Content-Type: application/json
+
+{
+  "userPromptText": "Poleć mi coś o mikroserwisach wydane po 2015 roku"
+}
+
+### ===================== Ćwiczenie 7: ewaluacja RAG
+
+POST http://localhost:8080/kb/eval/retrieval?topK=5&threshold=0.3
+
+###
+
+POST http://localhost:8080/kb/eval/retrieval?topK=10&threshold=0.0
+
+###
+
+POST http://localhost:8080/kb/eval/answers?topK=5&threshold=0.3
+
+###
+
+POST http://localhost:8080/kb/eval/answers?topK=5&threshold=0.3&maxPerSource=2
