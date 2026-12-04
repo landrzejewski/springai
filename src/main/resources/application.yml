@@ -1,5 +1,17 @@
 spring:
   ai:
+    ollama:
+      chat:
+        model: qwen3:0.6b
+      init:
+        pull-model-strategy: when_missing
+        max-retries: 3
+        chat:
+          # sedzia bezpieczenstwa dla SafetyAdvisor i ModerationModel (pl.training.moderation)
+          additional-models:
+            - speakleash/bielik-11b-v2.3-instruct:Q4_K_M
+      embedding:
+        model: bge-m3
     openai:
       base-url: https://ai.klasawchmurze.pl
       api-key: ${API_KEY}
@@ -31,9 +43,9 @@ spring:
 #            mcp-server:
 #              url: http://localhost:8090
 #              endpoint: /mcp
-            mcp-search:
-              url: https://mcp-search.klasawchmurze.pl
-              endpoint: /mcp
+#            mcp-search:
+#              url: https://mcp-search.klasawchmurze.pl
+#              endpoint: /mcp
   datasource:
     url: jdbc:postgresql://localhost:5432/training
     username: admin
@@ -47,3 +59,4 @@ logging:
 
 # OPENAI_LOG=debug ./mvnw spring-boot:run
 mcp-token: ${MCP_TOKEN}
+

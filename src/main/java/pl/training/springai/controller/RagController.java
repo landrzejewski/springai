@@ -21,6 +21,7 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.filter.FilterExpressionTextParser;
 import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.ai.writer.FileDocumentWriter;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.*;
@@ -44,7 +45,7 @@ public class RagController {
     private final PgVectorStore pgVectorStore;
     private final AppConfig appConfig;
 
-    public RagController(ChatModel chatModel, SimpleVectorStore simpleVectorStore, PgVectorStore pgVectorStore, AppConfig appConfig) {
+    public RagController(@Qualifier("openAiChatModel") ChatModel chatModel, SimpleVectorStore simpleVectorStore, PgVectorStore pgVectorStore, AppConfig appConfig) {
         this.chatModel = chatModel;
         this.simpleVectorStore = simpleVectorStore;
         this.pgVectorStore = pgVectorStore;

@@ -1,10 +1,14 @@
 package pl.training.springai;
 
-import com.openai.azure.HttpRequestBuilderExtensionsKt;
+
 import io.modelcontextprotocol.client.transport.HttpClientStreamableHttpTransport;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.mcp.customizer.McpClientCustomizer;
+import org.springframework.ai.ollama.OllamaChatModel;
+import org.springframework.ai.ollama.OllamaEmbeddingModel;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiEmbeddingModel;
 import org.springframework.ai.reader.JsonReader;
@@ -18,6 +22,7 @@ import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.Resource;
 import pl.training.springai.exercises.advisor.PiiMaskingAdvisor;
 import pl.training.springai.exercises.advisor.UsageAdvisor;
@@ -120,6 +125,18 @@ public class AppConfig {
                 builder.requestBuilder(HttpRequest.newBuilder().header("Authorization", "Bearer " + token));
             }
         };
+    }
+
+    @Primary
+    @Bean
+    public EmbeddingModel embeddingModel(OllamaEmbeddingModel embeddingModel) {
+        return embeddingModel;
+    }
+
+    @Primary
+    @Bean
+    public ChatModel chatModel(OllamaChatModel chatModel) {
+        return chatModel;
     }
 
 }
