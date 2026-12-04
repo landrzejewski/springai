@@ -251,10 +251,14 @@ X-Reader-Name: Anna Nowak
 
 ###
 
-POST http://localhost:8080/basic-rag-query
+POST http://localhost:8080/basic-rag-query?storeType=pg
 Accept: application/stream+json
 Content-Type: application/json
 
 {
   "userPromptText": "What books about microservices do you recommend? Return title and author."
 }
+
+###
+
+POST http://localhost:8080/init-pgvector

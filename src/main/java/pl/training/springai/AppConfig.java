@@ -10,6 +10,7 @@ import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.session.advisor.SessionMemoryAdvisor;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
+import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -59,6 +60,11 @@ public class AppConfig {
         var documents = createDocumentsWithMetadata();
         store.add(documents);
         return store;
+    }
+
+    public void initPgVector(PgVectorStore pgVectorStore) {
+        var documents = createDocumentsWithMetadata();
+        pgVectorStore.add(documents);
     }
 
     private List<Document> createDocumentsWithMetadata() {
