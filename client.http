@@ -184,3 +184,67 @@ Content-Type: application/json
 {
   "userPromptText": "Can you explain what you see in the following image"
 }
+
+### Ćwiczenie 1: analiza pojedynczego zgłoszenia
+
+POST http://localhost:8080/ticket-analysis?language=pl
+Content-Type: text/plain
+
+Paczka przyszła zniszczona, chcę zwrotu pieniędzy!
+
+### Ćwiczenie 1: analiza wsadowa
+
+POST http://localhost:8080/ticket-analysis/batch?language=pl
+Content-Type: application/json
+
+[
+  "Paczka przyszła zniszczona, chcę zwrotu pieniędzy!",
+  "Świetny produkt, polecam!",
+  "Dzień dobry, gdzie mogę pobrać fakturę do zamówienia 1234?"
+]
+
+### Ćwiczenie 2: maskowanie danych osobowych
+
+POST http://localhost:8080/chat-with-conversation/test
+Content-Type: application/json
+
+{
+  "userPromptText": "Mój mail to jan@x.pl, tel. 600 100 200. Zapamiętaj go."
+}
+
+###
+
+POST http://localhost:8080/chat-with-conversation/test
+Content-Type: application/json
+
+{
+  "userPromptText": "Jaki jest mój e-mail?"
+}
+
+### Ćwiczenie 3: asystent biblioteki
+
+POST http://localhost:8080/library/s1
+Content-Type: application/json
+
+{
+  "userPromptText": "Jakie książki Lema macie? Zarezerwuj pierwszą dostępną dla Anny"
+}
+
+###
+
+POST http://localhost:8080/library/s1
+Content-Type: application/json
+
+{
+  "userPromptText": "Ile egzemplarzy tej książki zostało?"
+}
+
+### Ćwiczenie 3: czytelnik z nagłówka (ToolContext)
+
+POST http://localhost:8080/library/s3
+Content-Type: application/json
+X-Reader-Name: Anna Nowak
+
+{
+  "userPromptText": "Zarezerwuj Solaris na nazwisko Kowalski"
+}

@@ -8,6 +8,8 @@ import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.session.advisor.SessionMemoryAdvisor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import pl.training.springai.exercises.advisor.PiiMaskingAdvisor;
+import pl.training.springai.exercises.advisor.UsageAdvisor;
 
 @Configuration
 public class AppConfig {
@@ -23,6 +25,8 @@ public class AppConfig {
                         .advisors(SessionAdvisors.builder(sessionService)
                                 .memory(memory -> memory.eventFilter(EventFilter.lastN(10)))
                                 .build())
+                        // Ćwiczenie 2: kolejność wynika z getOrder(), a nie z kolejności rejestracji
+                        .advisors(new PiiMaskingAdvisor(), new UsageAdvisor())
                         // SessionMemoryAdvisor requires a session id on every request
                         .param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY, DEFAULT_SESSION_ID)
                 )
