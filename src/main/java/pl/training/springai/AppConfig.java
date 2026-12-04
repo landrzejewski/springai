@@ -1,15 +1,24 @@
 package pl.training.springai;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.document.Document;
 import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.OpenAiEmbeddingModel;
+import org.springframework.ai.reader.JsonReader;
 import org.springframework.ai.session.EventFilter;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.session.advisor.SessionMemoryAdvisor;
+import org.springframework.ai.vectorstore.SimpleVectorStore;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.Resource;
 import pl.training.springai.exercises.advisor.PiiMaskingAdvisor;
 import pl.training.springai.exercises.advisor.UsageAdvisor;
+
+import java.util.HashMap;
+import java.util.List;
 
 @Configuration
 public class AppConfig {
@@ -40,5 +49,42 @@ public class AppConfig {
     // public SessionRepository sessionRepository() {
     //     return InMemorySessionRepository.builder().build();
     // }
+
+    @Value("classpath:books-catalog.json")
+    private Resource booksCatalog;
+
+    @Bean
+    public SimpleVectorStore simpleVectorStore(OpenAiEmbeddingModel embeddingModel) {
+        var store = SimpleVectorStore.builder(embeddingModel);
+
+    }
+
+    private List<Document> createDocumentsWithMetadata() {
+        var jsonReader = new JsonReader(booksCatalog, "title", "author", "genre", "year", "description");
+        List<Document> rawDocuments = jsonReader.get();
+        return rawDocuments.stream()
+                .map(doc -> {
+                    String content = doc.getText();
+                    var metadata = new HashMap<String, Object>();
+                    for (String line : content.split("\n")) {
+                        if (line.startsWith("title: ")) {
+                            metadata.put("title", line.substring(7));
+                        } else if (line.startsWith("author: ")) {
+                            metadata.put("author", line.substring(8));
+                        } else if (line.startsWith("genre: ")) {
+                            metadata.put("genre", line.substring(7));
+                        } else if (line.startsWith("year: ")) {
+                            try {
+                                metadata.put("year", Integer.parseInt(line.substring(6)));
+                            } catch (NumberFormatException e) {
+                                metadata.put("year", line.substring(6));
+                            }
+                        }
+                    }
+
+                    return new Document(doc.getId(), content, metadata);
+                })
+                .toList();
+    }
 
 }
