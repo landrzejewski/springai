@@ -34,6 +34,11 @@ spring:
           mcp-endpoint: /mcp
 server:
   port: 8090
+# Ćwiczenie 9, krok 8: token wymagany przez BearerTokenFilter (tylko profil http).
+# Wartość domyślna jest wyłącznie dla zajęć - na produkcji tylko zmienna środowiskowa (pusty token = odrzucamy wszystko).
+library:
+  mcp:
+    token: ${MCP_LIBRARY_TOKEN:library-dev-token}
 logging:
   threshold:
     console: TRACE

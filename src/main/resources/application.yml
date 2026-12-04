@@ -60,3 +60,49 @@ logging:
 # OPENAI_LOG=debug ./mvnw spring-boot:run
 mcp-token: ${MCP_TOKEN}
 
+# Ćwiczenie 9: token do serwera MCP biblioteki (McpLibraryClientConfig) - musi być równy library.mcp.token serwera
+mcp-library:
+  connection-name: library
+  token: ${MCP_LIBRARY_TOKEN:library-dev-token}
+
+# Model decyzyjny (Jev-style) w lokalnej Ollamie >= 0.35, endpoint /v1/systemone (pl.training.springai.decision)
+# ollama pull d1-omni:600m   (alternatywy: nimble, tev1, tev1:0.8b)
+decision:
+  model: d1-omni:600m
+
+# Ćwiczenie 8: Actuator - /actuator/metrics/safety.events
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+---
+# Ćwiczenie 9: połączenie z serwerem biblioteki przez Streamable HTTP
+# serwer: java -jar mcp-server/target/mcp-server.jar --spring.profiles.active=http
+# klient: ./mvnw spring-boot:run -Dspring-boot.run.profiles=mcp-library
+spring:
+  config:
+    activate:
+      on-profile: mcp-library
+  ai:
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            library:
+              url: http://localhost:8090
+              endpoint: /mcp
+
+---
+# Ćwiczenie 9: to samo połączenie przez stdio - klient sam uruchamia proces serwera (popraw "command" na ścieżkę do java 25,
+# jeśli "java" z PATH jest starsza). Najpierw: ./mvnw -f mcp-server package
+spring:
+  config:
+    activate:
+      on-profile: mcp-library-stdio
+  ai:
+    mcp:
+      client:
+        stdio:
+          servers-configuration: classpath:mcp-library-servers.json
