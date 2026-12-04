@@ -496,3 +496,13 @@ POST http://localhost:8080/kb/eval/answers?topK=5&threshold=0.3
 ###
 
 POST http://localhost:8080/kb/eval/answers?topK=5&threshold=0.3&maxPerSource=2
+
+###
+
+POST http://localhost:8080/mcp-client
+Accept: application/stream+json
+Content-Type: application/json
+
+{
+  "userPromptText": "Jaki jest aktualny kurs eur/pln w nbp? Sprawdź w sieci"
+}

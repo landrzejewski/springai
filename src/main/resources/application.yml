@@ -22,6 +22,13 @@ spring:
     vectorstore:
       pgvector:
         initialize-schema: true
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            mcp-search:
+              url: https://mcp-search.klasawchmurze.pl
+              endpoint: /mcp
   datasource:
     url: jdbc:postgresql://localhost:5432/training
     username: admin
@@ -29,7 +36,9 @@ spring:
 logging:
   level:
     org.springframework.ai.chat.client.advisor: DEBUG
+    io.modelcontextprotocol: DEBUG
     org.springframework.ai.model.tool: DEBUG     # "Executing tool call: findBook" (DefaultToolCallingManager)
     org.springframework.ai.tool.method: DEBUG    # "Starting/Successful execution of tool: …" (MethodToolCallback)
 
 # OPENAI_LOG=debug ./mvnw spring-boot:run
+mcp-token: ${MCP_TOKEN}

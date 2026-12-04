@@ -1,7 +1,10 @@
 package pl.training.springai;
 
+import com.openai.azure.HttpRequestBuilderExtensionsKt;
+import io.modelcontextprotocol.client.transport.HttpClientStreamableHttpTransport;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.mcp.customizer.McpClientCustomizer;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiEmbeddingModel;
 import org.springframework.ai.reader.JsonReader;
@@ -19,6 +22,7 @@ import org.springframework.core.io.Resource;
 import pl.training.springai.exercises.advisor.PiiMaskingAdvisor;
 import pl.training.springai.exercises.advisor.UsageAdvisor;
 
+import java.net.http.HttpRequest;
 import java.util.HashMap;
 import java.util.List;
 
@@ -33,13 +37,13 @@ public class AppConfig {
         return ChatClient.builder(chatModel)
                 //.defaultTools()
                 .defaultAdvisors(advisorSpec -> advisorSpec
-                        .advisors(SessionAdvisors.builder(sessionService)
-                                .memory(memory -> memory.eventFilter(EventFilter.lastN(10)))
-                                .build())
+//                        .advisors(SessionAdvisors.builder(sessionService)
+//                                .memory(memory -> memory.eventFilter(EventFilter.lastN(10)))
+//                                .build())
                         // Ćwiczenie 2: kolejność wynika z getOrder(), a nie z kolejności rejestracji
                         .advisors(new PiiMaskingAdvisor(), new UsageAdvisor())
                         // SessionMemoryAdvisor requires a session id on every request
-                        .param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY, DEFAULT_SESSION_ID)
+//                        .param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY, DEFAULT_SESSION_ID)
                 )
                 .build();
     }
@@ -107,6 +111,15 @@ public class AppConfig {
                     return new Document(doc.getId(), content, metadata);
                 })
                 .toList();
+    }
+
+    @Bean
+    public McpClientCustomizer<HttpClientStreamableHttpTransport.Builder> mcpClientCustomizer(@Value("${mcp-token}") String token) {
+        return (name, builder) -> {
+            if ("mcp-search".equals(name)) {
+                builder.requestBuilder(HttpRequest.newBuilder().header("Authorization", "Bearer " + token));
+            }
+        };
     }
 
 }
